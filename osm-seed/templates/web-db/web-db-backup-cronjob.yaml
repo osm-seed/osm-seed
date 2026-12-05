@@ -61,6 +61,18 @@ spec:
               - name: POSTGRES_USER
                 value: {{ $.Values.osmchaDb.env.POSTGRES_USER }}
             {{- end }}
+            # Env vars for maproulette database
+            {{ if eq $job.name "maproulette-db" }}
+              # DB credentials
+              - name: POSTGRES_HOST
+                value: {{ $.Release.Name }}-maproulette-db
+              - name: POSTGRES_DB
+                value: {{ $.Values.maprouletteDb.env.POSTGRES_DB }}
+              - name: POSTGRES_PASSWORD
+                value: {{ quote $.Values.maprouletteDb.env.POSTGRES_PASSWORD }}
+              - name: POSTGRES_USER
+                value: {{ $.Values.maprouletteDb.env.POSTGRES_USER }}
+            {{- end }}
               # DB_ACTION, backup naming, cleanup, bucket, CLOUDPROVIDER, AWS keys: from the job env
               {{- include "osm-seed.jobEnv" (dict "root" $ "env" $job.env) | nindent 14 }}
             # Node selector
