@@ -7,7 +7,7 @@ RUN apt-get update \
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-ENV LEVEL0_GITSHA=3346f1b60e32a4d0913bd03342c56b43b1e9bf75
+ENV LEVEL0_GITSHA=7c3c3fbe0679c20d3c3ad96d904b2c095884eb00
 
 RUN git clone https://github.com/Zverik/Level0.git /var/www/level0 \
     && cd /var/www/level0 \
